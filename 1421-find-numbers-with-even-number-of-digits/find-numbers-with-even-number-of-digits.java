@@ -1,12 +1,14 @@
 class Solution {
     public int findNumbers(int[] nums) {
-        int result = 0;
-        for(int num : nums){
-            if(String.valueOf(num).length() % 2 == 0){
-                result++;
+        int count = 0;
+        for(int n : nums){
+            int incount = 0;
+            while( n != 0){
+                n = n /10;
+                incount++;
             }
-            
+            if(incount % 2 == 0) count++;
         }
-        return result;
+        return count;
     }
 }
