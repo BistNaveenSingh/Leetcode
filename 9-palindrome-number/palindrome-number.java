@@ -1,13 +1,11 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        if(x < 0) return false;
-
-        return check(x,x,0);
-    }
-
-    private boolean check(int org, int n , int rev){
-        if(n == 0) return (rev == org);
-        rev = rev*10 + n%10;
-        return check(org,n/10,rev);
+        int rev = 0;
+        int y = x;
+        while( y > 0){
+            rev = rev * 10 + y % 10;
+            y /= 10;
+        }
+        return rev == x;
     }
 }
