@@ -1,26 +1,20 @@
 class Solution {
     public int mySqrt(int x) {
-        if(x < 2){
-            return x;
+        if( x < 2) return x;
+        int ans = 0 ,low = 1, high = x, mid;
 
-        }
-
-        int left = 1;
-        int right = x;
-        int mid = -1;
-
-        while(left <= right){
-            mid = left + (right-left) /2 ;
-
-            if((long)mid * mid > (long)x){
-                right = mid - 1;
-            }else if(mid * mid == x){
+        while(low <= high){
+            mid = low + (high - low ) /2;
+            if((long)mid * mid == x){
                 return mid;
-            }else{
-                left = mid + 1;
+            }else if((long)mid * mid > x){
+                high = mid - 1;
             }
- 
+            else{
+                ans = mid ;
+                low = mid + 1;
+            }
         }
-            return Math.round(right);
+        return ans;
     }
 }
