@@ -1,13 +1,12 @@
 class KthLargest {
-    PriorityQueue<Integer> pq ;
+    PriorityQueue<Integer> pq;
     int k ;
+
     public KthLargest(int k, int[] nums) {
         this.k = k;
         pq = new PriorityQueue<>();
-
-        for(int val : nums){
-            add(val);
-
+        for( int n : nums){
+            add(n);
         }
     }
     
