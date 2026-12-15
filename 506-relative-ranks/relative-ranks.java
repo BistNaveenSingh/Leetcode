@@ -10,17 +10,18 @@ class Solution {
             int idx = pq.poll();
             if(rank==1){
                 ans[idx] = "Gold Medal";
-                rank++;
+                
             }else if(rank ==2 ){
                 ans[idx] = "Silver Medal";
-                rank++;
+                
             }else if(rank == 3){
                 ans[idx] = "Bronze Medal";
-                rank++;
+                
             }else{
                 ans[idx] = String.valueOf(rank);
-                rank++;
+                
             }
+            rank++;
         }
         return ans;
     }
