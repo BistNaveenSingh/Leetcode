@@ -19,7 +19,6 @@ class Solution {
                 
             }else{
                 ans[idx] = String.valueOf(rank);
-                
             }
             rank++;
         }
