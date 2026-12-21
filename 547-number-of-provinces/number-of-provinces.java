@@ -3,23 +3,24 @@ class Solution {
         int n = c.length;
         boolean[] vist = new boolean[n];
         int pro = 0;
-        for(int i  =0 ; i< n ;i++){
+        Queue<Integer> queue = new LinkedList<>();
+        for(int i=0 ; i < n ;i++){
             if(!vist[i]){
                 pro++;
-                dfs(i,c,vist);
+                queue.add(i);
+                vist[i] = true;
+                while(!queue.isEmpty()){
+                    int city = queue.poll();
+                    for(int j =0; j < n ;j++){
+                        if(c[city][j] == 1 && !vist[j]){
+                            vist[j] = true;
+                            queue.add(j);
+                        }
+                    }
+                }
             }
         }
 
         return pro;
-    }
-
-
-    public void dfs(int city , int[][] c, boolean[] vist){
-        vist[city] = true;
-        for(int i = 0; i < c.length ;i++){
-            if(c[city][i] == 1 && !vist[i]){
-                dfs(i,c,vist);
-            }
-        }
     }
 }
